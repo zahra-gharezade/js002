@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Clock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-a: #0b1020;
+            --bg-b: #1e1b4b;
+            --cyan: #38bdf8;
+            --violet: #a78bfa;
+            --green: #4ade80;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 20% 20%, rgba(56,189,248,.12), transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(167,139,250,.14), transparent 45%),
+                linear-gradient(135deg, var(--bg-a), var(--bg-b));
+        }
+
+        /* گلودهای نورانی متحرک پشت کارت */
+        body::before,
+        body::after {
+            content: '';
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: .35;
+            pointer-events: none;
+            animation: float 14s ease-in-out infinite alternate;
+        }
+        body::before { background: var(--cyan);   top: -140px;  left: -120px; }
+        body::after  { background: var(--violet); bottom: -160px; right: -100px; animation-delay: -7s; }
+
+        @keyframes float {
+            to { transform: translate(70px, -50px) scale(1.2); }
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            width: min(90vw, 430px);
+            padding: 42px 32px 38px;
+            text-align: center;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, .055);
+            border: 1px solid rgba(255, 255, 255, .12);
+            backdrop-filter: blur(20px) saturate(140%);
+            -webkit-backdrop-filter: blur(20px) saturate(140%);
+            box-shadow:
+                0 30px 70px rgba(0, 0, 0, .45),
+                inset 0 1px 0 rgba(255, 255, 255, .18);
+            animation: rise .8s cubic-bezier(.2, .8, .2, 1) both;
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(24px) scale(.97); }
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.1);
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 26px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 14px var(--green);
+            animation: pulse 1.8s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            50% { opacity: .35; transform: scale(.7); }
+        }
+
+        #demo {
+            font-size: clamp(1.35rem, 5vw, 1.8rem);
+            font-weight: 400;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        #demo em {
+            font-style: normal;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--cyan), var(--violet));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+        }
+        #demo em::after {
+            content: '';
+            position: absolute;
+            left: 6%; right: 6%; bottom: -5px;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--cyan), var(--violet));
+            opacity: .55;
+        }
+
+        .divider {
+            width: 70px;
+            height: 1px;
+            margin: 26px auto 20px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+        }
+
+        h2 { font-weight: 400; }
+
+        h2.date {
+            font-size: .85rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        h2.time {
+            margin-top: 6px;
+            font-size: clamp(2.5rem, 10vw, 3.5rem);
+            font-weight: 600;
+            letter-spacing: -.04em;
+            font-variant-numeric: tabular-nums; /* ساعت پرش نکند */
+            background: linear-gradient(180deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 22px rgba(56,189,248,.25));
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="badge"><span class="dot"></span> Live clock</div>
+        <h1 id="demo"></h1>
+        <div class="divider"></div>
+        <h2 class="date"></h2>
+        <h2 class="time"></h2>
+    </div>
+
+    <script>
+        const h2 = document.querySelectorAll('h2');
+        const myDay = new Date().getDay();
+        let txt = '';
+
+        switch (myDay) {
+            case 0: txt = 'Sunday';    break;
+            case 1: txt = 'Monday';    break;
+            case 2: txt = 'Tuesday';   break;
+            case 3: txt = 'Wednesday'; break;
+            case 4: txt = 'Thursday';  break;
+            case 5: txt = 'Friday';    break;
+            case 6: txt = 'Saturday';  break;
+        }
+
+        document.getElementById('demo').innerHTML = 'Today is <em>' + txt + '</em>';
+
+        h2[0].innerText = new Date().toLocaleDateString('en-GB', {
+            weekday: 'long', day: 'numeric', month: 'short'
+        });
+
+        const tick = () => { h2[1].innerText = new Date().toLocaleTimeString(); };
+        tick(); // نمایش فوری بدون ۱ ثانیه تأخیر
+        setInterval(tick, 1000);
+    </script>
+</body>
+</html>

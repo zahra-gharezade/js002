@@ -39,7 +39,7 @@
                 linear-gradient(135deg, var(--bg-a), var(--bg-b));
         }
 
-        /* گلودهای نورانی متحرک پشت کارت */
+      
         body::before,
         body::after {
             content: '';
@@ -155,7 +155,7 @@
             font-size: clamp(2.5rem, 10vw, 3.5rem);
             font-weight: 600;
             letter-spacing: -.04em;
-            font-variant-numeric: tabular-nums; /* ساعت پرش نکند */
+            font-variant-numeric: tabular-nums; 
             background: linear-gradient(180deg, #fff, #94a3b8);
             -webkit-background-clip: text;
             background-clip: text;
@@ -199,7 +199,7 @@
         });
 
         const tick = () => { h2[1].innerText = new Date().toLocaleTimeString(); };
-        tick(); // نمایش فوری بدون ۱ ثانیه تأخیر
+        tick(); 
         setInterval(tick, 1000);
     </script>
 </body>

@@ -3,7 +3,8 @@
 A simple and interactive web project built with **HTML, CSS, and JavaScript**.
 
 ### 🚀 Live Demo
-[View Live Demo](https://zahra-gharezade.github.io/js002/di)
+
+[View Live Demo](https://zahra-gharezade.github.io/js002/)
 
 ### 🛠️ Technologies
 - HTML5
